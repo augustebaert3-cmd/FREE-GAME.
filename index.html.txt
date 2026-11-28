@@ -1,0 +1,494 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#070b13">
+<title>FREE.GAME — Free Gaming Hub</title>
+
+<style>
+:root {
+  --bg: #070b13;
+  --panel: #0d1421;
+  --panel2: #111d2e;
+  --cyan: #00e5ff;
+  --blue: #287bff;
+  --text: #e8f4ff;
+  --muted: #8293a8;
+  --border: #1c3048;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: Arial, sans-serif;
+  min-height: 100vh;
+}
+
+header {
+  height: 75px;
+  padding: 0 7%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid var(--border);
+  background: #080e19;
+}
+
+.logo {
+  font-size: 23px;
+  font-weight: 900;
+  letter-spacing: 2px;
+}
+
+.logo span { color: var(--cyan); }
+
+.status {
+  color: #43e6a3;
+  font-size: 11px;
+  letter-spacing: 1px;
+}
+
+main {
+  max-width: 1200px;
+  margin: auto;
+  padding: 55px 25px;
+}
+
+.hero {
+  padding: 35px 0 40px;
+}
+
+.tag {
+  color: var(--cyan);
+  font-size: 11px;
+  letter-spacing: 3px;
+  font-weight: bold;
+}
+
+h1 {
+  font-size: clamp(38px, 7vw, 65px);
+  margin: 18px 0;
+  letter-spacing: -2px;
+}
+
+h1 span {
+  color: var(--cyan);
+  text-shadow: 0 0 25px #00e5ff55;
+}
+
+.subtitle {
+  color: var(--muted);
+  line-height: 1.7;
+  max-width: 550px;
+}
+
+.search-area {
+  display: flex;
+  gap: 12px;
+  margin: 30px 0;
+}
+
+input, select {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  color: white;
+  padding: 15px;
+  border-radius: 7px;
+  outline: none;
+  font-size: 14px;
+}
+
+input {
+  flex: 1;
+  min-width: 0;
+}
+
+input:focus, select:focus {
+  border-color: var(--cyan);
+}
+
+.stats {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 45px;
+}
+
+.stat {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 7px;
+  padding: 15px 20px;
+  min-width: 130px;
+}
+
+.stat strong {
+  display: block;
+  color: var(--cyan);
+  font-size: 21px;
+}
+
+.stat small {
+  color: var(--muted);
+}
+
+.section-title {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 20px;
+}
+
+.section-title h2 {
+  font-size: 21px;
+}
+
+.section-title span {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.games {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 20px;
+}
+
+.card {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  overflow: hidden;
+  transition: .2s;
+}
+
+.card:hover {
+  transform: translateY(-5px);
+  border-color: var(--cyan);
+  box-shadow: 0 8px 30px #00e5ff12;
+}
+
+.game-cover {
+  height: 145px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 42px;
+  font-weight: bold;
+  letter-spacing: 2px;
+  background:
+    radial-gradient(circle at 50% 40%, #164a70, transparent 70%),
+    linear-gradient(135deg, #10243d, #07101e);
+}
+
+.card-content {
+  padding: 17px;
+}
+
+.card h3 {
+  margin: 0 0 10px;
+  font-size: 18px;
+}
+
+.description {
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.5;
+  min-height: 40px;
+}
+
+.card-info {
+  display: flex;
+  justify-content: space-between;
+  margin: 16px 0;
+  font-size: 11px;
+  color: var(--muted);
+}
+
+.free {
+  color: #43e6a3;
+}
+
+.download {
+  display: block;
+  text-align: center;
+  background: #102b40;
+  color: var(--cyan);
+  padding: 12px;
+  border-radius: 5px;
+  text-decoration: none;
+  font-size: 13px;
+  font-weight: bold;
+  border: 1px solid #16465c;
+  transition: .2s;
+}
+
+.download:hover {
+  background: var(--cyan);
+  color: #06101a;
+}
+
+.empty {
+  color: var(--muted);
+  padding: 40px;
+  text-align: center;
+  grid-column: 1 / -1;
+}
+
+.security {
+  margin-top: 55px;
+  background: #0b1920;
+  border: 1px solid #164438;
+  border-radius: 9px;
+  padding: 20px;
+  color: #a4d8c5;
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+footer {
+  text-align: center;
+  padding: 30px;
+  color: var(--muted);
+  font-size: 11px;
+  border-top: 1px solid var(--border);
+  margin-top: 60px;
+}
+
+@media(max-width:600px) {
+  header { padding: 0 20px; }
+  .status { font-size: 9px; }
+  .search-area { flex-direction: column; }
+  main { padding: 30px 18px; }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">FREE<span>.</span>GAME</div>
+  <div class="status">● SYSTEM ONLINE</div>
+</header>
+
+<main>
+
+  <section class="hero">
+    <div class="tag">FREE GAMING DATABASE // 001</div>
+    <h1>PLAY MORE.<br><span>PAY ZERO.</span></h1>
+    <p class="subtitle">
+      Discover des jeux PC gratuits.
+      Explore, recherche et trouve ton prochain jeu.
+      Sans cracks. Sans liens douteux. 
+    </p>
+  </section>
+
+  <div class="search-area">
+    <input id="search" type="search"
+      placeholder="⌕ Rechercher un jeu...">
+    <select id="category">
+      <option value="all">Toutes catégories</option>
+      <option value="FPS">FPS</option>
+      <option value="Action">Action</option>
+      <option value="Combat">Combat</option>
+      <option value="Simulation">Simulation</option>
+      <option value="RPG">RPG</option>
+    </select>
+  </div>
+
+  <div class="stats">
+    <div class="stat">
+      <strong id="total">0</strong>
+      <small>JEUX RÉFÉRENCÉS</small>
+    </div>
+    <div class="stat">
+      <strong>100%</strong>
+      <small>GRATUIT À JOUER</small>
+    </div>
+    <div class="stat">
+      <strong>SAFE</strong>
+      <small>SOURCES OFFICIELLES</small>
+    </div>
+  </div>
+
+  <section>
+    <div class="section-title">
+      <h2> // GAME DATABASE</h2>
+      <span id="results">Chargement...</span>
+    </div>
+    <div class="games" id="games"></div>
+  </section>
+
+  <section class="security">
+    <strong>▣ SECURITY PROTOCOL ACTIVE</strong><br>
+    Les liens renvoient vers les plateformes officielles.
+    FREE.GAME ne stocke aucun installateur et ne garantit
+    pas la sécurité de fichiers hébergés par des tiers.
+    Vérifie toujours l'éditeur et les conditions de téléchargement.
+  </section>
+
+</main>
+
+<footer>
+  FREE.GAME © 2026 — INDEPENDENT FREE GAME DIRECTORY
+</footer>
+
+<script>
+const database = [
+  {
+    name: "Valorant",
+    category: "FPS",
+    platform: "Riot Games",
+    icon: "V",
+    description: "FPS tactique compétitif en équipe.",
+    url: "https://playvalorant.com/"
+  },
+  {
+    name: "Counter-Strike 2",
+    category: "FPS",
+    platform: "Steam",
+    icon: "CS2",
+    description: "FPS tactique et compétitif légendaire.",
+    url: "https://store.steampowered.com/app/730/"
+  },
+  {
+    name: "Fortnite",
+    category: "Action",
+    platform: "Epic Games",
+    icon: "F",
+    description: "Battle royale et expériences multijoueurs.",
+    url: "https://www.fortnite.com/"
+  },
+  {
+    name: "Warframe",
+    category: "Action",
+    platform: "Steam",
+    icon: "W",
+    description: "Action coopérative et univers futuriste.",
+    url: "https://www.warframe.com/"
+  },
+  {
+    name: "Brawlhalla",
+    category: "Combat",
+    platform: "Steam",
+    icon: "B",
+    description: "Combat de plateforme multijoueur.",
+    url: "https://www.brawlhalla.com/"
+  },
+  {
+    name: "The Sims 4",
+    category: "Simulation",
+    platform: "EA",
+    icon: "SIMS",
+    description: "Simulation de vie et création.",
+    url: "https://www.ea.com/games/the-sims/the-sims-4"
+  },
+  {
+    name: "Path of Exile",
+    category: "RPG",
+    platform: "Grinding Gear Games",
+    icon: "POE",
+    description: "Action RPG et exploration.",
+    url: "https://www.pathofexile.com/"
+  },
+  {
+    name: "Team Fortress 2",
+    category: "FPS",
+    platform: "Steam",
+    icon: "TF2",
+    description: "FPS multijoueur avec classes.",
+    url: "https://store.steampowered.com/app/440/"
+  }
+];
+
+const gamesContainer = document.getElementById("games");
+const searchInput = document.getElementById("search");
+const categoryInput = document.getElementById("category");
+
+document.getElementById("total").textContent = database.length;
+
+function renderGames() {
+  const query = searchInput.value.trim().toLowerCase();
+  const category = categoryInput.value;
+
+  const filtered = database.filter(game => {
+    const matchesSearch =
+      game.name.toLowerCase().includes(query) ||
+      game.description.toLowerCase().includes(query) ||
+      game.platform.toLowerCase().includes(query);
+
+    const matchesCategory =
+      category === "all" || game.category === category;
+
+    return matchesSearch && matchesCategory;
+  });
+
+  gamesContainer.replaceChildren();
+
+  document.getElementById("results").textContent =
+    filtered.length + " résultat(s)";
+
+  if (filtered.length === 0) {
+    const empty = document.createElement("div");
+    empty.className = "empty";
+    empty.textContent = "Aucun jeu trouvé dans la base de données.";
+    gamesContainer.appendChild(empty);
+    return;
+  }
+
+  filtered.forEach(game => {
+    const card = document.createElement("article");
+    card.className = "card";
+
+    const cover = document.createElement("div");
+    cover.className = "game-cover";
+    cover.textContent = game.icon;
+
+    const content = document.createElement("div");
+    content.className = "card-content";
+
+    const title = document.createElement("h3");
+    title.textContent = game.name;
+
+    const description = document.createElement("p");
+    description.className = "description";
+    description.textContent = game.description;
+
+    const info = document.createElement("div");
+    info.className = "card-info";
+
+    const genre = document.createElement("span");
+    genre.textContent = game.category;
+
+    const free = document.createElement("span");
+    free.className = "free";
+    free.textContent = "FREE TO PLAY";
+
+    info.append(genre, free);
+
+    const link = document.createElement("a");
+    link.className = "download";
+    link.href = game.url;
+    link.target = "_blank";
+    link.rel = "noopener noreferrer";
+    link.textContent = "VISITER LE SITE OFFICIEL ↗";
+
+    content.append(title, description, info, link);
+    card.append(cover, content);
+    gamesContainer.appendChild(card);
+  });
+}
+
+searchInput.addEventListener("input", renderGames);
+categoryInput.addEventListener("change", renderGames);
+
+renderGames();
+</script>
+
+</body>
+</html>
